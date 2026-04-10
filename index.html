@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Castro123 LLC - Professional Siding, Roofing & Windows</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background-color: #1e3a5f;
+            color: white;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 100px;
+            width: auto;
+        }
+
+        .nav-desktop {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-desktop button,
+        .nav-desktop a {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-desktop button:hover {
+            color: #ff9500;
+        }
+
+        .phone-btn {
+            border: 2px solid #ff9500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background-color: #ff9500;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            transition: background-color 0.3s;
+        }
+
+        .phone-btn:hover {
+            background-color: #e08500;
+            color: white !important;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        .nav-mobile {
+            display: none;
+            padding: 1rem 0;
+        }
+
+        .nav-mobile.active {
+            display: block;
+        }
+
+        .nav-mobile button,
+        .nav-mobile a {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.5rem 0;
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-mobile button:hover {
+            color: #ff9500;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 12rem 2rem 5rem;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 50%, #3d5a7f 100%);
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 1280px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero .highlight {
+            color: #ff9500;
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #e5e7eb;
+        }
+
+        .hero .description {
+            font-size: 1.125rem;
+            margin-bottom: 2rem;
+            color: #d1d5db;
+            max-width: 42rem;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background-color: #ff9500;
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary:hover {
+            background-color: #e08500;
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: black;
+            border: 2px solid white;
+            padding: 1rem 2rem;
+            font-size: 1.125rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background-color: #f3f4f6;
+            color: #1e3a5f;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.25rem;
+            color: #ff9500;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #d1d5db;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 5rem 2rem;
+            background-color: #f9fafb;
+        }
+
+        .section-container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.25rem;
+            color: #1e3a5f;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.25rem;
+            color: #6b7280;
+            max-width: 42rem;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .service-image {
+            position: relative;
+            height: 12rem;
+            overflow: hidden;
+        }
+
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .service-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to top, rgba(30, 58, 95, 0.9) 0%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+        }
+
+        .service-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: white;
+        }
+
+        .service-icon {
+            width: 2rem;
+            height: 2rem;
+            color: #ff9500;
+        }
+
+        .service-title h3 {
+            font-size: 1.5rem;
+        }
+
+        .service-content {
+            padding: 1.5rem;
+        }
+
+        .service-content p {
+            color: #6b7280;
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+        }
+
+        .service-features li {
+            display: flex;
+            align-items: start;
+            gap: 0.5rem;
+            color: #374151;
+            margin-bottom: 0.5rem;
+        }
+
+        .checkmark {
+            color: #ff9500;
+            margin-top: 0.25rem;
+        }
+
+        /* About Section */
+        .about {
+            padding: 5rem 2rem;
+            background-color: white;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 0.5rem;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .owner-badge {
+            position: absolute;
+            bottom: -1.5rem;
+            right: -1.5rem;
+            background-color: #ff9500;
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .owner-name {
+            font-size: 1.875rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .owner-title {
+            font-size: 0.875rem;
+        }
+
+        .about-content h2 {
+            font-size: 2.25rem;
+            color: #1e3a5f;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content>p {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feature-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-icon-box {
+            background-color: #1e3a5f;
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .feature-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: #ff9500;
+        }
+
+        .feature h3 {
+            font-size: 1.125rem;
+            color: #1e3a5f;
+        }
+
+        .feature p {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, #1e3a5f 0%, #2d4a6f 100%);
+            color: white;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card-content {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+        }
+
+        .contact-icon-box {
+            background-color: #ff9500;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+        }
+
+        .contact-icon {
+            width: 1.5rem;
+            height: 1.5rem;
+        }
+
+        .contact-card h3 {
+            font-size: 1.125rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card a {
+            color: #ff9500;
+            text-decoration: none;
+            transition: text-decoration 0.3s;
+        }
+
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+
+        .contact-form-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 0.5rem;
+        }
+
+        .contact-form-card h3 {
+            font-size: 1.5rem;
+            color: #1e3a5f;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: #1e3a5f;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: #ff9500;
+            color: white;
+            padding: 1.5rem;
+            font-size: 1.125rem;
+            border: none;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #e08500;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1e3a5f;
+            color: white;
+            padding: 3rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo img {
+            height: 80px;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: #d1d5db;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h3 {
+            color: #ff9500;
+            margin-bottom: 1rem;
+            font-size: 1.125rem;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            color: #d1d5db;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-contact {
+            list-style: none;
+        }
+
+        .footer-contact li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-contact a {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #d1d5db;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-contact a:hover {
+            color: #ff9500;
+        }
+
+        .footer-contact svg {
+            width: 1rem;
+            height: 1rem;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #4b5563;
+            padding-top: 2rem;
+            text-align: center;
+            color: #9ca3af;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-desktop {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.25rem;
+            }
+
+            .logo img {
+                height: 60px;
+            }
+
+            .owner-badge {
+                position: static;
+                margin-top: 1rem;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .about-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr 2fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <!-- The logo -->
+                <img src="Web Logo/businessCardFront.jpg" alt="Castro123 LLC">
+            </div>
+
+            <nav class="nav-desktop">
+                <button onclick="scrollToSection('home')">Home</button>
+                <button onclick="scrollToSection('services')">Services</button>
+                <button onclick="scrollToSection('about')">About</button>
+                <button onclick="scrollToSection('contact')">Contact</button>
+                <a href="tel:5156124249" class="phone-btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    (515) 612-4249
+                </a>
+            </nav>
+
+            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+                <svg id="menu-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+                <svg id="close-icon" style="display: none;" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+            </button>
+        </div>
+
+        <nav id="mobile-nav" class="nav-mobile">
+            <button onclick="scrollToSection('home')">Home</button>
+            <button onclick="scrollToSection('services')">Services</button>
+            <button onclick="scrollToSection('about')">About</button>
+            <button onclick="scrollToSection('contact')">Contact</button>
+            <a href="tel:5156124249" class="phone-btn" style="display: inline-flex; margin-top: 1rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                (515) 612-4249
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>
+                Quality Home Exteriors<br>
+                <span class="highlight">Built to Last</span>
+            </h1>
+            <p class="subtitle">Professional Siding, Windows & Roofing Services</p>
+            <p class="description">
+                Transform your home with expert craftsmanship and quality materials. Serving homeowners with pride and
+                dedication.
+            </p>
+            <div class="hero-buttons">
+                <button class="btn-primary" onclick="scrollToSection('contact')">Get Free Estimate</button>
+                <button class="btn-secondary" onclick="scrollToSection('services')">Our Services</button>
+            </div>
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number">8+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Projects Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>We specialize in comprehensive exterior home improvement services with quality craftsmanship and
+                    attention to detail.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- Siding Installation -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1680808783328-37525aee02b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxob3VzZSUyMHNpZGluZyUyMGluc3RhbGxhdGlvbiUyMGV4dGVyaW9yfGVufDF8fHx8MTc3NTYxNDA0NHww&ixlib=rb-4.1.0&q=80&w=1080"
+                            alt="Siding Installation">
+                        <div class="service-image-overlay">
+                            <div class="service-title">
+                                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                                    <polyline points="9 22 9 12 15 12 15 22" />
+                                </svg>
+                                <h3>Siding Installation</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p>High-quality vinyl, fiber cement, and wood siding installation. We protect your home while
+                            enhancing its curb appeal.</p>
+                        <ul class="service-features">
+                            <li><span class="checkmark">✓</span> Vinyl & Fiber Cement Options</li>
+                            <li><span class="checkmark">✓</span> Energy Efficient Solutions</li>
+                            <li><span class="checkmark">✓</span> Weather-Resistant Materials</li>
+                            <li><span class="checkmark">✓</span> Expert Installation</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Roofing Services -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1760544137552-b225c3379c76?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxyZXNpZGVudGlhbCUyMHJvb2ZpbmclMjBzaGluZ2xlc3xlbnwxfHx8fDE3NzU1MjEwMzB8MA&ixlib=rb-4.1.0&q=80&w=1080"
+                            alt="Roofing Services">
+                        <div class="service-image-overlay">
+                            <div class="service-title">
+                                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path d="m4 15 8-8 8 8M4 11h16" />
+                                    <circle cx="9" cy="19" r="2" />
+                                    <circle cx="15" cy="19" r="2" />
+                                </svg>
+                                <h3>Roofing Services</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p>Complete roofing solutions including installation, repair, and replacement. Your roof is your
+                            home's first line of defense.</p>
+                        <ul class="service-features">
+                            <li><span class="checkmark">✓</span> Asphalt Shingle Installation</li>
+                            <li><span class="checkmark">✓</span> Roof Repairs & Replacement</li>
+                            <li><span class="checkmark">✓</span> Storm Damage Assessment</li>
+                            <li><span class="checkmark">✓</span> Warranty Coverage</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Window Installation -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="windowWork.jpeg"
+                            alt="Window Installation">
+                        <div class="service-image-overlay">
+                            <div class="service-title">
+                                <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="3" y1="12" x2="21" y2="12" />
+                                    <line x1="12" y1="3" x2="12" y2="21" />
+                                </svg>
+                                <h3>Window Installation</h3>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="service-content">
+                        <p>Energy-efficient window installation that reduces heating and cooling costs while improving
+                            your home's appearance.</p>
+                        <ul class="service-features">
+                            <li><span class="checkmark">✓</span> Energy Star Certified</li>
+                            <li><span class="checkmark">✓</span> Custom Fit & Style</li>
+                            <li><span class="checkmark">✓</span> Sound Insulation</li>
+                            <li><span class="checkmark">✓</span> Low Maintenance</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-container">
+            <div class="about-grid">
+                <div class="about-image-container">
+                    <img src="https://images.unsplash.com/photo-1618832515490-e181c4794a45?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBjb250cmFjdG9yJTIwaG9tZSUyMHJlbm92YXRpb258ZW58MXx8fHwxNzc1NjE0MDQ1fDA&ixlib=rb-4.1.0&q=80&w=1080"
+                        alt="Professional contractor" class="about-image">
+                    <div class="owner-badge">
+                        <div class="owner-name">Adrian Castro</div>
+                        <div class="owner-title">Owner / Contractor</div>
+                    </div>
+                </div>
+
+                <div class="about-content">
+                    <h2>Why Choose Castro123 LLC?</h2>
+                    <p>With over  years of experience in the home improvement industry, we bring expertise,
+                        reliability, and a commitment to excellence to every project. Our goal is to enhance the beauty,
+                        value, and protection of your home.</p>
+
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-header">
+                                <div class="feature-icon-box">
+                                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    </svg>
+                                </div>
+                                <h3>Licensed & Insured</h3>
+                            </div>
+                            <p>Fully licensed and insured for your peace of mind. We follow all safety protocols and
+                                regulations.</p>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature-header">
+                                <div class="feature-icon-box">
+                                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <circle cx="12" cy="8" r="7" />
+                                        <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
+                                    </svg>
+                                </div>
+                                <h3>Quality Workmanship</h3>
+                            </div>
+                            <p>We take pride in every project, using premium materials and proven installation
+                                techniques.</p>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature-header">
+                                <div class="feature-icon-box">
+                                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                        <circle cx="9" cy="7" r="4" />
+                                        <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                        <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                                    </svg>
+                                </div>
+                                <h3>Expert Team</h3>
+                            </div>
+                            <p>Our skilled professionals have years of experience in residential exterior improvements.
+                            </p>
+                        </div>
+
+                        <div class="feature">
+                            <div class="feature-header">
+                                <div class="feature-icon-box">
+                                    <svg class="feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2">
+                                        <path
+                                            d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3" />
+                                    </svg>
+                                </div>
+                                <h3>Customer Satisfaction</h3>
+                            </div>
+                            <p>Your satisfaction is our priority. We work closely with you from start to finish.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Ready to transform your home? Contact us today for a free estimate!</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-card-content">
+                            <div class="contact-icon-box">
+                                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Phone</h3>
+                                <a href="tel:5156124249" style="font-size: 1.25rem;">(515) 612-4249</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-content">
+                            <div class="contact-icon-box">
+                                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Email</h3>
+                                <a href="mailto:Siding123castro@gmail.com">Siding123castro@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-card">
+                        <div class="contact-card-content">
+                            <div class="contact-icon-box">
+                                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <polyline points="12 6 12 12 16 14" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Business Hours</h3>
+                                <p style="color: #d1d5db;">Mon - Fri: 8am - 5pm CST</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-card">
+                        <div class="contact-card-content">
+                            <div class="contact-icon-box">
+                                <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Facebook</h3>
+                                <a href="https://www.facebook.com/share/1EcQu4etpT/" target="_blank" rel="noopener noreferrer" style="color: #ff9500;">Visit Our Page</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+            
+                <div class="contact-form-card">
+                    <h3>Request a Free Estimate</h3>
+                    <form action="https://formsubmit.co/siding123castro@gmail.com" method="POST">
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Name *</label>
+                                <input type="text" name="name" required placeholder="Your name">
+                            </div>
+                            <div class="form-group">
+                                <label>Phone *</label>
+                                <input type="tel" name="phone" required placeholder="(555) 123-4567">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" placeholder="your.email@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label>Service Interested In *</label>
+                            <select name="service" required>
+                                <option value="">Select a service</option>
+                                <option value="siding">Siding Installation</option>
+                                <option value="roofing">Roofing Services</option>
+                                <option value="windows">Window Installation</option>
+                                <option value="multiple">Multiple Services</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea name="message" rows="4" placeholder="Tell us about your project..."></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Submit Request</button>
+                        </form>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="section-container">
+            <div class="footer-grid">
+                <div class="footer-section footer-logo">
+                    <img src="Web Logo/businessCardFront.jpg" alt="Castro123 LLC">
+                    <p>Professional siding, windows, and roofing services for your home.</p>
+                    <p style="font-size: 0.875rem; color: #9ca3af;">Licensed & Insured Contractor</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Services</h3>
+                    <ul class="footer-list">
+                        <li>Siding Installation</li>
+                        <li>Roofing Services</li>
+                        <li>Window Installation</li>
+                        <li>Home Exterior Repair</li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-contact">
+                        <li>
+                            <a href="tel:5156124249">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                                (515) 612-4249
+                            </a>
+                        </li>
+                        <li>
+                            <a href="mailto:Siding123castro@gmail.com">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                                Siding123castro@gmail.com
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> Castro123 LLC. All rights reserved.</p>
+                <p style="font-size: 0.875rem;">Adrian Castro - Owner / Contractor</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set current year in footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileNav = document.getElementById('mobile-nav');
+            const menuIcon = document.getElementById('menu-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            mobileNav.classList.toggle('active');
+
+            if (mobileNav.classList.contains('active')) {
+                menuIcon.style.display = 'none';
+                closeIcon.style.display = 'block';
+            } else {
+                menuIcon.style.display = 'block';
+                closeIcon.style.display = 'none';
+            }
+        }
+
+        // Smooth scroll to section
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+
+                // Close mobile menu if open
+                const mobileNav = document.getElementById('mobile-nav');
+                const menuIcon = document.getElementById('menu-icon');
+                const closeIcon = document.getElementById('close-icon');
+
+                if (mobileNav.classList.contains('active')) {
+                    mobileNav.classList.remove('active');
+                    menuIcon.style.display = 'block';
+                    closeIcon.style.display = 'none';
+                }
+            }
+        }
+
+        // Handle form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData.entries());
+
+            // In a real application, you would send this data to a server
+            console.log('Form submitted:', data);
+
+            // Show success message
+            alert('Thank you for your inquiry! We will contact you soon.');
+
+            // Reset form
+            event.target.reset();
+        }
+    </script>
+    
+</body>
+
+</html>
